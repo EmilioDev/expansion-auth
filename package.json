@@ -1,0 +1,35 @@
+{
+  "name": "expansion-auth",
+  "version": "1.0.0",
+  "description": "the authentication service of the expansion game",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "npx tsc",
+    "start": "node dist/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EmilioDev/expansion-auth.git"
+  },
+  "keywords": [
+    "auth",
+    "expansion",
+    "microservice"
+  ],
+  "author": "Bismarck",
+  "license": "SEE LICENSE IN LICENSE",
+  "bugs": {
+    "url": "https://github.com/EmilioDev/expansion-auth/issues"
+  },
+  "homepage": "https://github.com/EmilioDev/expansion-auth#readme",
+  "devDependencies": {
+    "@types/node": "^25.9.0",
+    "tsx": "^4.22.3",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "nats": "^2.29.3"
+  }
+}
