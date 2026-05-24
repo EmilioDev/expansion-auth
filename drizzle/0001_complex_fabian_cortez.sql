@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "unique_email_when_present" ON "users" USING btree ("email") WHERE email IS NOT NULL AND email != '';

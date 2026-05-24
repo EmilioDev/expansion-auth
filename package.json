@@ -25,11 +25,15 @@
   "homepage": "https://github.com/EmilioDev/expansion-auth#readme",
   "devDependencies": {
     "@types/node": "^25.9.0",
+    "@types/pg": "^8.20.0",
+    "drizzle-kit": "^0.31.10",
     "tsx": "^4.22.3",
     "typescript": "^6.0.3"
   },
   "dependencies": {
     "dotenv": "^17.4.2",
-    "nats": "^2.29.3"
+    "drizzle-orm": "^0.45.2",
+    "nats": "^2.29.3",
+    "pg": "^8.21.0"
   }
 }
