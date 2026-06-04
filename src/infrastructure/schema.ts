@@ -20,9 +20,6 @@ export const users = pgTable("users", {
 
   country: varchar({ length: 32 }).default("Cuba").notNull(),
 
-  first_name: varchar({ length: 30 }).notNull(),
-  last_name: varchar({ length: 30 }).notNull(),
-
   updated_at: timestamp().defaultNow().notNull().$onUpdate(() => new Date()),
   created_at: timestamp().defaultNow().notNull(),
 }, (table) => ({
