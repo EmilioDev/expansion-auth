@@ -1,4 +1,4 @@
-export class User {
+export class UserData {
     constructor(
         public readonly id: string,
         public username: string,

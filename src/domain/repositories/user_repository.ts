@@ -1,9 +1,9 @@
-import { User } from "../entities/user";
+import { UserData } from "../entities/user";
 
 export interface UserRepository {
-    createUser(username: string, password: string, isadmin: boolean, country?: string): Promise<User>
-    getUser(nameOrEmail: string): Promise<User>
-    getUserById(id: string): Promise<User>
-    updateUser(user: User): Promise<User>
+    createUser(username: string, passwordhash: string, isadmin: boolean, country?: string): Promise<UserData>
+    getUser(nameOrEmail: string): Promise<UserData>
+    getUserById(id: string): Promise<UserData>
+    updateUser(user: UserData): Promise<UserData>
     deleteUser(id: string): Promise<void>
 }
