@@ -17,9 +17,10 @@ export class NatsInputManager {
             {
                 callback: async (err, msg) => {
                     if (!err) {
-                        const data = createUserDecoder.decode(msg.data);
-
                         try {
+                            const data = createUserDecoder.decode(msg.data);
+                            delete(data.isAdmin);
+
                             await this.createUser.execute(data);
                         } 
                         catch(err) {}
