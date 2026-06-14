@@ -1,5 +1,5 @@
 
-export interface CreateUserDTO {
+export type CreateUserDTO = {
   username:     string;
   password:     string;
   gateway:      number;
