@@ -1,7 +1,7 @@
 import Redis from 'ioredis';
 import { CachePort } from '../../application/ports/cache_port';
 
-export class CacheService implements CachePort {
+export class RedisCacheService implements CachePort {
     private redis: Redis;
 
     constructor() {

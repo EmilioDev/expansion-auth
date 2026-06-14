@@ -1,6 +1,30 @@
 import 'dotenv/config';
-import { drizzle } from 'drizzle-orm/node-postgres';
+import { NatsInputManager } from './infrastructure/nats/nats';
+import { createNatsConnection } from './infrastructure/nats/create_nats_connection';
+import { CreateUserUseCase } from './application/use-cases';
+import { PgUserRepository } from './infrastructure/postgres/pg_user_repo';
+import { RedisCacheService } from './infrastructure/redis/redis';
 
+async function bootstrap() {
+    try {
+        // storage
+        const database = new PgUserRepository();
+        const cache = new RedisCacheService();
 
-const db = drizzle(process.env.DATABASE_URL!);
-console.log("hello, expansion");
+        // use cases
+        const createUser = new CreateUserUseCase(database, cache);
+
+        //nats
+        const natsConnection = await createNatsConnection();
+        const natsManager = new NatsInputManager(
+            natsConnection,
+            createUser
+        );
+
+        console.log("hello, expansion");
+        await natsManager.execute();
+    } 
+    catch(_) {}
+}
+
+bootstrap();
