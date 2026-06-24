@@ -2,7 +2,7 @@ import { UserRepository } from "../../domain/repositories/user_repository";
 import { UserData } from "../../domain/entities/user";
 import { db } from "./client";
 import { users } from "./schema";
-import { eq } from "drizzle-orm";
+import { eq, count } from "drizzle-orm";
 import { UserType, UpdateUserType } from "../../application/types/user_type";
 import { UserTypeToUserData } from "../../application/helpers/user_type_to_user_data";
 
@@ -107,6 +107,14 @@ export class PgUserRepository implements UserRepository {
             } else {
                 reject(new Error("user does not exists"))
             }
+        });
+    }
+
+    countAdmins(): Promise<number> {
+        return new Promise<number>((resolve, reject) => {
+            db.select().from(users).where(eq(users.is_admin, true))
+            .then(res => resolve(res.length))
+            .catch(err => reject(err));
         });
     }
 }

@@ -1,5 +1,8 @@
 import { NatsConnection, JSONCodec, NatsError, Msg } from "nats";
-import { CreateUserUseCase } from "../../application/use-cases";
+import { 
+    CreateUserUseCase, 
+    InitializeDbUseCase
+} from "../../application/use-cases";
 import { CreateUserDTO, RegisterUserDTO } from "../../application/dto";
 import { 
     GenerateIdentifier, 
@@ -12,12 +15,16 @@ export class NatsInputManager {
     private readonly serviceID: string;
     constructor(
         private readonly nats: NatsConnection,
-        private readonly createUser: CreateUserUseCase
+        private readonly createUser: CreateUserUseCase,
+        private readonly initializeDB: InitializeDbUseCase,
     ) {
         this.serviceID = GenerateIdentifier();
     }
 
     async execute() {
+        // we first initialize the db
+        await this.initializeDB.execute();
+
         // create user
         this.nats.subscribe(
             "input.v1.gateway.*.*.@./authentication/register",

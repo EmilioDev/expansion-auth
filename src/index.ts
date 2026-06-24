@@ -1,7 +1,10 @@
 import 'dotenv/config';
 import { NatsInputManager } from './infrastructure/nats/nats';
 import { createNatsConnection } from './infrastructure/nats/create_nats_connection';
-import { CreateUserUseCase } from './application/use-cases';
+import { 
+    CreateUserUseCase, 
+    InitializeDbUseCase
+} from './application/use-cases';
 import { PgUserRepository } from './infrastructure/postgres/pg_user_repo';
 import { RedisCacheService } from './infrastructure/redis/redis';
 
@@ -12,13 +15,15 @@ async function bootstrap() {
         const cache = new RedisCacheService();
 
         // use cases
+        const initializeDB = new InitializeDbUseCase(database);
         const createUser = new CreateUserUseCase(database, cache);
 
         //nats
         const natsConnection = await createNatsConnection();
         const natsManager = new NatsInputManager(
             natsConnection,
-            createUser
+            createUser,
+            initializeDB
         );
 
         console.log("hello, expansion");

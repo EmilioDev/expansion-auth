@@ -7,4 +7,5 @@ export interface UserRepository {
     getUserById(id: string): Promise<UserData>
     updateUser(user: UpdateUserType, identifier: string): Promise<UserData>
     deleteUser(id: string): Promise<UserData>
+    countAdmins(): Promise<number>
 }

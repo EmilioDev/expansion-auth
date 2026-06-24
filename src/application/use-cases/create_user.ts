@@ -24,8 +24,6 @@ export class CreateUserUseCase implements BaseUseCase<CreateUserDTO, string> {
 
             await this.cache.set(id, JSON.stringify(new ConnectedUser(data.gateway, data.connectionId, user)));
 
-            console.log(user);
-
             return id;
         }
         catch(err) {
